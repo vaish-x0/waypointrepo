@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { monthlyNeeded, planGoals } from "../src/lib/finance/engine.ts";
-import { asha } from "../src/lib/seed/asha.ts";
+import { monthlyNeeded, planGoals } from "../finance_engine/engine.ts";
+import { asha } from "../datasets/asha.ts";
 const zero = { annualReturn: 0, annualInflation: 0 };
 const laptop = asha.goals[0];
 

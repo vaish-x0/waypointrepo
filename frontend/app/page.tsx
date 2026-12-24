@@ -1,5 +1,5 @@
-import { planGoals } from "../lib/finance/engine.ts";
-import { asha } from "../lib/seed/asha.ts";
+import { planGoals } from "../../finance_engine/engine.ts";
+import { asha } from "../../datasets/asha.ts";
 
 const rupees = (p: number) => "₹" + Math.ceil(p / 100).toLocaleString("en-IN");
 const words = { comfortable: "Comfortable", tight: "Tight", not_feasible: "Not feasible yet" };
