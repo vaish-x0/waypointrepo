@@ -9,8 +9,10 @@ import type { AuthUserDTO } from "../lib/api.ts";
 const NAV_ITEMS = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/goals", label: "Goals" },
+  { href: "/simulator", label: "Simulator" },
+  { href: "/inbox", label: "Inbox" },
   { href: "/onboarding", label: "Profile" },
-  { href: "/demo", label: "Live Demo" },
+  { href: "/demo", label: "Demo" },
 ];
 
 export default function NavBar() {

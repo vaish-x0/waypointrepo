@@ -199,6 +199,18 @@ export const api = {
     const suffix = qs.toString() ? `?${qs.toString()}` : "";
     return request<{ recommendations: RecommendationDTO[] }>(`/api/recommendations${suffix}`);
   },
+
+  approveRecommendation: (id: string, body: { optionIndex: 0 | 1; reason?: string }) =>
+    request<{ recommendation: RecommendationDTO; planVersion: PlanVersionDTO }>(
+      `/api/recommendations/${id}/approve`,
+      { method: "POST", body: JSON.stringify(body) },
+    ),
+
+  rejectRecommendation: (id: string, body?: { reason?: string }) =>
+    request<{ recommendation: RecommendationDTO }>(`/api/recommendations/${id}/reject`, {
+      method: "POST",
+      body: JSON.stringify(body ?? {}),
+    }),
 };
 
 export function computeMonthlySurplus(profile: Pick<ProfileDTO, "income" | "expenses" | "commitments" | "commitmentsTreatment" | "monthlyBufferContribution">): number {
