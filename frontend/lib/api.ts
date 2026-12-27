@@ -200,6 +200,22 @@ export const api = {
     return request<{ recommendations: RecommendationDTO[] }>(`/api/recommendations${suffix}`);
   },
 
+  generatePlan: (data: {
+    assumptions: { annualReturn: number; annualInflation: number };
+    persistRecommendations?: boolean;
+  }) =>
+    request<{
+      plan: {
+        source: "ai" | "fallback";
+        fallbackReason: string | null;
+        explanations: { comparison: { summary: string } };
+      };
+      createdRecommendations: RecommendationDTO[];
+    }>("/api/plans/generate", {
+      method: "POST",
+      body: JSON.stringify(data),
+    }),
+
   approveRecommendation: (id: string, body: { optionIndex: 0 | 1; reason?: string }) =>
     request<{ recommendation: RecommendationDTO; planVersion: PlanVersionDTO }>(
       `/api/recommendations/${id}/approve`,

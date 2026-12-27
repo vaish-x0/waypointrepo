@@ -23,6 +23,8 @@ export default function DashboardPage() {
   const [loading, setLoading] = useState(true);
   const [unauth, setUnauth] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [generating, setGenerating] = useState(false);
+  const [planNotice, setPlanNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -57,6 +59,32 @@ export default function DashboardPage() {
   }, []);
 
   const preset = PRESETS.find((p) => p.id === presetId) ?? PRESETS[0];
+
+  async function handleGeneratePlan() {
+    setError(null);
+    setPlanNotice(null);
+    setGenerating(true);
+    try {
+      const res = await api.generatePlan({
+        assumptions: {
+          annualReturn: preset.annualReturn,
+          annualInflation: preset.annualInflation,
+        },
+        persistRecommendations: true,
+      });
+      const updated = await api.listRecommendations({ status: "pending" });
+      setPendingRecs(updated.recommendations);
+      setPlanNotice(
+        `Generated ${res.createdRecommendations.length} pending recommendation(s) via ${
+          res.plan.source === "ai" ? "grounded AI" : "deterministic fallback"
+        }. Review and approve them in your Decision Inbox.`,
+      );
+    } catch (err) {
+      setError(err instanceof ApiClientError ? err.message : "Could not generate plan.");
+    } finally {
+      setGenerating(false);
+    }
+  }
 
   const surplusPaise = useMemo(() => (profile ? computeMonthlySurplus(profile) : 0), [profile]);
   const activeGoals = useMemo(() => goals.filter((g) => g.status === "active"), [goals]);
@@ -149,6 +177,7 @@ export default function DashboardPage() {
       </div>
 
       {error && <div className="alert alert-error">{error}</div>}
+      {planNotice && <div className="alert alert-success">{planNotice}</div>}
 
       {!profile && (
         <div className="alert alert-info row-between">
@@ -202,19 +231,29 @@ export default function DashboardPage() {
               Assumptions are illustrative, never guaranteed.
             </p>
           </div>
-          <select
-            className="select"
-            style={{ maxWidth: "290px" }}
-            aria-label="Planning assumption preset"
-            value={presetId}
-            onChange={(e) => setPresetId(e.target.value)}
-          >
-            {PRESETS.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.label}
-              </option>
-            ))}
-          </select>
+          <div className="row">
+            <select
+              className="select"
+              style={{ maxWidth: "290px" }}
+              aria-label="Planning assumption preset"
+              value={presetId}
+              onChange={(e) => setPresetId(e.target.value)}
+            >
+              {PRESETS.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.label}
+                </option>
+              ))}
+            </select>
+            <button
+              type="button"
+              className="btn btn-primary btn-sm"
+              disabled={generating || !profile || activeGoals.length === 0}
+              onClick={handleGeneratePlan}
+            >
+              {generating ? "Generating…" : "Generate AI Plan → Inbox"}
+            </button>
+          </div>
         </div>
       </section>
 
