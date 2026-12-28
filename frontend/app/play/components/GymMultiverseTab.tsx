@@ -94,7 +94,7 @@ export default function GymMultiverseTab({ onGymScored }: GymMultiverseTabProps)
                     style={{
                       marginTop: "0.65rem",
                       borderLeftColor: breakdownItem.correct
-                        ? "var(--accent)"
+                        ? "var(--success)"
                         : "var(--danger)",
                     }}
                   >
@@ -162,7 +162,7 @@ export default function GymMultiverseTab({ onGymScored }: GymMultiverseTabProps)
                   <span className="muted">Monthly gap:</span>
                   <strong
                     style={{
-                      color: tl.monthlyGapPaise === 0 ? "var(--accent)" : "var(--danger)",
+                      color: tl.monthlyGapPaise === 0 ? "var(--success)" : "var(--danger)",
                     }}
                   >
                     {formatINR(tl.monthlyGapPaise)}/mo

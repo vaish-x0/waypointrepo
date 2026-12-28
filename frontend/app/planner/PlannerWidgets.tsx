@@ -4,7 +4,7 @@ import { formatINR } from "../../lib/format.ts";
 
 export function TraitBar({ label, score, hint }: { label: string; score: number; hint?: string }) {
   const clamped = Math.max(0, Math.min(100, score));
-  const color = clamped >= 75 ? "var(--primary)" : clamped >= 45 ? "var(--accent)" : "var(--warning)";
+  const color = clamped >= 75 ? "var(--primary)" : clamped >= 45 ? "var(--success)" : "var(--warning)";
   return (
     <div style={{ marginBottom: "0.75rem" }}>
       <div className="row-between" style={{ fontSize: "0.88rem", marginBottom: "0.25rem" }}>
@@ -63,7 +63,7 @@ export function FxBarRow({
         <span>
           {formatINR(targetPaise)} total · <strong>{formatINR(monthlyPaise)}/mo</strong>{" "}
           {deltaPaise !== 0 && (
-            <span style={{ color: deltaPaise > 0 ? "var(--danger)" : "var(--accent)" }}>
+            <span style={{ color: deltaPaise > 0 ? "var(--danger)" : "var(--success)" }}>
               ({deltaPaise > 0 ? `+${formatINR(deltaPaise)}` : `−${formatINR(Math.abs(deltaPaise))}`})
             </span>
           )}
@@ -75,7 +75,7 @@ export function FxBarRow({
             width: `${pct}%`,
             height: "100%",
             borderRadius: "999px",
-            background: deltaPaise > 0 ? "var(--warning)" : deltaPaise < 0 ? "var(--accent)" : "var(--primary)",
+            background: deltaPaise > 0 ? "var(--warning)" : deltaPaise < 0 ? "var(--success)" : "var(--primary)",
           }}
         />
       </div>

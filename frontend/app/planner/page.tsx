@@ -317,7 +317,7 @@ export default function PlannerPage() {
           <div className="grid-2" style={{ marginBottom: "1rem" }}>
             <div className="card-subtle">
               <div className="stat-label">Total Horizon Gain</div>
-              <div className="stat-value" style={{ color: "var(--accent)" }}>{formatINR(scoutOut.totalHorizonGainPaise)}</div>
+              <div className="stat-value" style={{ color: "var(--success)" }}>{formatINR(scoutOut.totalHorizonGainPaise)}</div>
             </div>
             <div className="card-subtle">
               <div className="stat-label">Estimated Time Saved</div>
@@ -368,7 +368,7 @@ export default function PlannerPage() {
             </div>
             <div className="card-subtle">
               <div className="stat-label">True Surplus Left for Goals</div>
-              <div className="stat-value" style={{ color: monthlyLifeOut.goalSurplusPaise >= 0 ? "var(--accent)" : "var(--danger)" }}>
+              <div className="stat-value" style={{ color: monthlyLifeOut.goalSurplusPaise >= 0 ? "var(--success)" : "var(--danger)" }}>
                 {formatINR(monthlyLifeOut.goalSurplusPaise)}/mo
               </div>
             </div>
@@ -536,7 +536,7 @@ export default function PlannerPage() {
             </div>
             <div className="card-subtle">
               <div className="stat-label">Net Savings by Waiting</div>
-              <div className="stat-value" style={{ color: "var(--accent)" }}>{formatINR(purchaseOut.netSavingsBySavingFirstPaise)}</div>
+              <div className="stat-value" style={{ color: "var(--success)" }}>{formatINR(purchaseOut.netSavingsBySavingFirstPaise)}</div>
             </div>
           </div>
           <p className="muted" style={{ marginTop: "0.9rem" }}><strong>Verdict:</strong> {purchaseOut.verdict}</p>
@@ -569,7 +569,7 @@ export default function PlannerPage() {
           <div className="grid-2" style={{ marginBottom: "0.9rem" }}>
             <div className="card-subtle">
               <div className="stat-label">Remaining Emergency Runway</div>
-              <div className="stat-value" style={{ color: crisisOut.emergencyBufferProtected ? "var(--accent)" : "var(--danger)" }}>
+              <div className="stat-value" style={{ color: crisisOut.emergencyBufferProtected ? "var(--success)" : "var(--danger)" }}>
                 {crisisOut.runwayMonths} months ({formatINR(crisisOut.emergencyFundAfterShockPaise)})
               </div>
             </div>
@@ -677,7 +677,7 @@ export default function PlannerPage() {
           <div className="grid-3" style={{ marginBottom: "1rem" }}>
             <div className="card-subtle">
               <div className="stat-label">Simulated Final Balance</div>
-              <div className="stat-value" style={{ color: "var(--accent)" }}>{formatINR(autopilotOut.finalBalancePaise)}</div>
+              <div className="stat-value" style={{ color: "var(--success)" }}>{formatINR(autopilotOut.finalBalancePaise)}</div>
             </div>
             <div className="card-subtle">
               <div className="stat-label">Inflated Target</div>
@@ -685,7 +685,7 @@ export default function PlannerPage() {
             </div>
             <div className="card-subtle">
               <div className="stat-label">Remaining Shortfall</div>
-              <div className="stat-value" style={{ color: autopilotOut.shortfallPaise === 0 ? "var(--accent)" : "var(--danger)" }}>
+              <div className="stat-value" style={{ color: autopilotOut.shortfallPaise === 0 ? "var(--success)" : "var(--danger)" }}>
                 {formatINR(autopilotOut.shortfallPaise)}
               </div>
             </div>
@@ -743,7 +743,7 @@ export default function PlannerPage() {
                     <td><strong>{row.label}</strong></td>
                     <td>{formatINR(row.targetPaise)}</td>
                     <td>{formatINR(row.requiredMonthlyPaise)}/mo</td>
-                    <td style={{ color: "var(--accent)", fontWeight: 700 }}>{formatINR(row.monthlyFreedPaise)}/mo</td>
+                    <td style={{ color: "var(--success)", fontWeight: 700 }}>{formatINR(row.monthlyFreedPaise)}/mo</td>
                     <td className="muted">{row.note}</td>
                   </tr>
                 ))}

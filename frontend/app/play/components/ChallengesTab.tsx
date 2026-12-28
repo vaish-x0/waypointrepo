@@ -158,7 +158,7 @@ export default function ChallengesTab({
             className={styles.clueBox}
             style={{
               marginTop: "0.85rem",
-              borderLeftColor: escapeResult.escaped ? "var(--accent)" : "var(--danger)",
+              borderLeftColor: escapeResult.escaped ? "var(--success)" : "var(--danger)",
             }}
           >
             <div className="row-between" style={{ marginBottom: "0.35rem" }}>
@@ -251,7 +251,7 @@ export default function ChallengesTab({
                       <div
                         className={styles.clueBox}
                         style={{
-                          borderLeftColor: fb.correct ? "var(--accent)" : "var(--danger)",
+                          borderLeftColor: fb.correct ? "var(--success)" : "var(--danger)",
                         }}
                       >
                         {fb.message}
@@ -343,7 +343,7 @@ export default function ChallengesTab({
             className={styles.clueBox}
             style={{
               marginTop: "0.85rem",
-              borderLeftColor: caseResult.correct ? "var(--accent)" : "var(--danger)",
+              borderLeftColor: caseResult.correct ? "var(--success)" : "var(--danger)",
             }}
           >
             <strong>

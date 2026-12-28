@@ -274,7 +274,16 @@ export default function SocialTab({ onCircleContributed }: SocialTabProps) {
                 className={`${styles.cheerBtn} ${post.cheeredByMe ? styles.cheerBtnActive : ""}`}
                 onClick={() => setFeed((prev) => toggleCheerPost(prev, post.id))}
               >
-                👏 Cheer ({post.cheersCount})
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path
+                    d="M5.5 7.5V13.5M5.5 7.5L7.8 2.8C8.3 2.8 9.2 3.3 9.2 4.5V6.5H12.3C13 6.5 13.5 7.1 13.4 7.8L12.6 12.4C12.5 13 12 13.5 11.3 13.5H3.5C2.9 13.5 2.5 13.1 2.5 12.5V8.5C2.5 7.9 2.9 7.5 3.5 7.5H5.5Z"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                Cheer ({post.cheersCount})
               </button>
             </div>
           ))}

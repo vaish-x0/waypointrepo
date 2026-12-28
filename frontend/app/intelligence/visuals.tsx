@@ -31,22 +31,19 @@ function GlassLens() {
   return <svg className={styles.glassLens} viewBox="0 0 640 340" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
     <defs>
       <linearGradient id="lens-body" x1="0" y1="0" x2="1" y2="1">
-        <stop stopColor="#fff" stopOpacity=".92" /><stop offset=".19" stopColor="#f9f7ff" stopOpacity=".65" />
-        <stop offset=".37" stopColor="#b9acd6" stopOpacity=".42" /><stop offset=".51" stopColor="#fff" stopOpacity=".18" />
-        <stop offset=".68" stopColor="#a48bc9" stopOpacity=".56" /><stop offset=".79" stopColor="#f9e9df" stopOpacity=".8" />
-        <stop offset="1" stopColor="#8971b4" stopOpacity=".6" />
+        <stop stopColor="#ffffff" stopOpacity=".55" /><stop offset=".25" stopColor="#fbf3e0" stopOpacity=".45" />
+        <stop offset=".55" stopColor="#f8e4ba" stopOpacity=".35" /><stop offset=".85" stopColor="#e8cfa0" stopOpacity=".25" />
+        <stop offset="1" stopColor="#7a561e" stopOpacity=".18" />
       </linearGradient>
       <linearGradient id="lens-edge" x1="0" y1="0" x2="1" y2="1">
-        <stop stopColor="#fff" /><stop offset=".34" stopColor="#fff" stopOpacity=".25" />
-        <stop offset=".61" stopColor="#fce5d5" /><stop offset="1" stopColor="#fff" stopOpacity=".55" />
+        <stop stopColor="#f8e4ba" stopOpacity=".7" /><stop offset=".5" stopColor="#ffffff" stopOpacity=".3" />
+        <stop offset="1" stopColor="#7a561e" stopOpacity=".25" />
       </linearGradient>
     </defs>
     <path d="M34 240C18 211 104 126 206 68 321 2 460 11 552 49 624 79 643 123 612 170 565 242 451 276 346 299 223 327 71 311 34 240Z"
-      fill="url(#lens-body)" stroke="url(#lens-edge)" strokeWidth="3" />
-    <path d="M42 230C44 202 116 133 213 78 324 15 454 23 546 58 607 83 629 120 610 155" fill="none" stroke="#fff" strokeOpacity=".9" strokeWidth="3" />
-    <path d="M39 248C84 306 224 315 348 289 459 265 559 234 605 174" fill="none" stroke="#7954b2" strokeOpacity=".38" strokeWidth="5" />
-    <path d="M55 238C101 289 231 298 348 278 458 258 559 216 595 169" fill="none" stroke="#fff" strokeOpacity=".76" strokeWidth="2" />
-    <path d="M104 174C161 117 241 68 327 46 397 28 466 36 513 53" fill="none" stroke="#fff" strokeOpacity=".62" strokeWidth="8" strokeLinecap="round" />
+      fill="url(#lens-body)" stroke="url(#lens-edge)" strokeWidth="2.5" />
+    <path d="M42 230C44 202 116 133 213 78 324 15 454 23 546 58 607 83 629 120 610 155" fill="none" stroke="#ffffff" strokeOpacity=".55" strokeWidth="2.5" />
+    <path d="M39 248C84 306 224 315 348 289 459 265 559 234 605 174" fill="none" stroke="#7a561e" strokeOpacity=".22" strokeWidth="4" />
   </svg>;
 }
 export function PortfolioHero({ snapshot }: { snapshot: Snapshot | null }) {
@@ -65,8 +62,8 @@ export function PortfolioHero({ snapshot }: { snapshot: Snapshot | null }) {
         <div className={styles.snapshotBody}>
           <div className={styles.ring}>
             <svg viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#e8e0f5" strokeWidth="9" />
-              <circle cx="50" cy="50" r="40" fill="none" stroke="#6843ad" strokeWidth="9"
+              <circle cx="50" cy="50" r="40" fill="none" stroke="var(--surface-subtle)" strokeWidth="9" />
+              <circle cx="50" cy="50" r="40" fill="none" stroke="var(--primary)" strokeWidth="9"
                 strokeLinecap="round" strokeDasharray={`${coverage * 2.51327} 251.327`} transform="rotate(-90 50 50)" />
             </svg>
             <strong>{coverage}%</strong>
@@ -96,13 +93,13 @@ export function BalanceChart({ rows, selected }: { rows: { label: string; detail
     <figcaption>Nominal balance projection <span>Month 0–{values.length - 1}</span></figcaption>
     <svg viewBox="0 0 560 180" role="img" aria-label={`Projected balance from ${formatPaise(values[0])} to ${formatPaise(values[values.length - 1])}. Exact values are in the monthly table.`}>
       <defs><linearGradient id="wp-balance-fill" x1="0" y1="0" x2="0" y2="1">
-        <stop stopColor="#8c6ec4" stopOpacity=".35" /><stop offset="1" stopColor="#8c6ec4" stopOpacity=".03" />
+        <stop stopColor="var(--primary)" stopOpacity=".28" /><stop offset="1" stopColor="var(--primary)" stopOpacity=".02" />
       </linearGradient></defs>
-      {[14, 64, 114, 164].map(y => <line key={y} x1="12" x2="548" y1={y} y2={y} stroke="#ded7e9" strokeDasharray="4 5" />)}
+      {[14, 64, 114, 164].map(y => <line key={y} x1="12" x2="548" y1={y} y2={y} stroke="var(--border)" strokeDasharray="4 5" />)}
       <path d={`${line} L${last[0]} ${base} L12 ${base} Z`} fill="url(#wp-balance-fill)" />
-      <path d={line} fill="none" stroke="#6843ad" strokeWidth="3" strokeLinejoin="round" strokeLinecap="round" />
-      <line x1={marker[0]} x2={marker[0]} y1="12" y2={base} stroke="#986fbc" strokeDasharray="3 4" />
-      <circle cx={marker[0]} cy={marker[1]} r="5" fill="#6843ad" stroke="white" strokeWidth="2" />
+      <path d={line} fill="none" stroke="var(--primary)" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+      <line x1={marker[0]} x2={marker[0]} y1="12" y2={base} stroke="var(--muted)" strokeDasharray="3 4" />
+      <circle cx={marker[0]} cy={marker[1]} r="5" fill="var(--primary)" stroke="var(--surface)" strokeWidth="2" />
     </svg>
     <div className={styles.chartAxis}><span>Start</span><span>{formatPaise(values[values.length - 1])}</span></div>
   </figure>;

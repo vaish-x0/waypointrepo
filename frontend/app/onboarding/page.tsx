@@ -187,7 +187,7 @@ export default function OnboardingPage() {
         </div>
         <div
           className="stat-value"
-          style={{ color: previewSurplusPaise > 0 ? "var(--accent)" : "var(--danger)" }}
+          style={{ color: previewSurplusPaise > 0 ? "var(--success)" : "var(--danger)" }}
         >
           {formatINR(previewSurplusPaise)}/mo
         </div>

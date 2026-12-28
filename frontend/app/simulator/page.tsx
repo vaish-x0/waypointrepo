@@ -166,7 +166,7 @@ export default function SimulatorPage() {
               ))}
             </div>
           </div>
-          <span className="badge badge-pending">HYPOTHETICAL · No DB writes</span>
+          <span className="badge badge-tight">HYPOTHETICAL · No DB writes</span>
         </div>
 
         {personaId === "custom" && (
@@ -311,7 +311,7 @@ export default function SimulatorPage() {
                 <div className="stat-label">Simulated scenario</div>
                 <div
                   className="stat-value"
-                  style={{ color: monthlyDiff > 0 ? "var(--danger)" : "var(--accent)" }}
+                  style={{ color: monthlyDiff > 0 ? "var(--danger)" : "var(--success)" }}
                 >
                   {formatINR(simReverse.requiredMonthly)}/mo
                 </div>
