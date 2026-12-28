@@ -136,27 +136,27 @@ test("assistant topic routing and endpoint reject cross-origin and unknown topic
   assert.equal((await POST(request("topic=gap&comfort=medium&amount=10", "http://localhost"))).status, 400);
 });
 test("optional provider returns grounded notes and falls back for invented IDs", async () => {
-  const oldKey = process.env.ANTHROPIC_API_KEY, oldModel = process.env.ANTHROPIC_MODEL;
+  const oldKey = process.env.OPENROUTER_API_KEY, oldModel = process.env.OPENROUTER_MODEL;
   const originalFetch = globalThis.fetch;
-  const oldLimit = process.env.ANTHROPIC_MAX_RESPONSE_BYTES;
+  const oldLimit = process.env.OPENROUTER_MAX_RESPONSE_BYTES;
   const request = () => new Request("http://localhost/api/intelligence/assistant?topic=gap&comfort=medium", {
     method: "POST", headers: { origin: "http://localhost", "content-type": "application/json" },
   });
   try {
-    delete process.env.ANTHROPIC_API_KEY;
-    delete process.env.ANTHROPIC_MODEL;
+    delete process.env.OPENROUTER_API_KEY;
+    delete process.env.OPENROUTER_MODEL;
     const fallback = await (await POST(request())).json() as { source: string; tips: string[] };
     assert.equal(fallback.source, "fallback");
     assert.deepEqual(fallback.tips, defaultNotes("gap"));
-    process.env.ANTHROPIC_API_KEY = "test-only-placeholder";
-    process.env.ANTHROPIC_MODEL = "test-only-model";
-    delete process.env.ANTHROPIC_MAX_RESPONSE_BYTES;
+    process.env.OPENROUTER_API_KEY = "test-only-placeholder";
+    process.env.OPENROUTER_MODEL = "test-only-model";
+    delete process.env.OPENROUTER_MAX_RESPONSE_BYTES;
     let selection = { planAHighlights: ["g.gap"], planBHighlights: ["g.buffer"],
       comparisonHighlights: ["g.compare"], preferredPlan: null, reasonId: null };
     globalThis.fetch = async (_url, options) => {
       assert.equal(options?.redirect, "error");
       assert.ok(!String(options?.body).includes("₹"));
-      return Response.json({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(selection) }] });
+      return Response.json({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(selection) } }] });
     };
     const ai = await (await POST(request())).json() as { source: string; tips: string[] };
     assert.equal(ai.source, "ai");
@@ -167,8 +167,8 @@ test("optional provider returns grounded notes and falls back for invented IDs",
     assert.deepEqual(invalid.tips, defaultNotes("gap"));
   } finally {
     globalThis.fetch = originalFetch;
-    if (oldKey === undefined) delete process.env.ANTHROPIC_API_KEY; else process.env.ANTHROPIC_API_KEY = oldKey;
-    if (oldModel === undefined) delete process.env.ANTHROPIC_MODEL; else process.env.ANTHROPIC_MODEL = oldModel;
-    if (oldLimit === undefined) delete process.env.ANTHROPIC_MAX_RESPONSE_BYTES; else process.env.ANTHROPIC_MAX_RESPONSE_BYTES = oldLimit;
+    if (oldKey === undefined) delete process.env.OPENROUTER_API_KEY; else process.env.OPENROUTER_API_KEY = oldKey;
+    if (oldModel === undefined) delete process.env.OPENROUTER_MODEL; else process.env.OPENROUTER_MODEL = oldModel;
+    if (oldLimit === undefined) delete process.env.OPENROUTER_MAX_RESPONSE_BYTES; else process.env.OPENROUTER_MAX_RESPONSE_BYTES = oldLimit;
   }
 });

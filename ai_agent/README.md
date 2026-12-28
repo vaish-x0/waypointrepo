@@ -62,12 +62,15 @@ trusted asynchronous check.
 
 ## Provider and privacy
 
-Set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in the server environment to
-enable the Anthropic Messages API adapter. Without both, the service uses
+Set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` in the server environment to
+enable the OpenRouter chat completions adapter. Without both, the service uses
 deterministic fallback. Never use a `NEXT_PUBLIC_` variable for the key.
+The Next.js configuration also reads these names from the repository-root
+`.env.local` for local development. Existing process environment values take
+precedence. Configure deployment secrets in the server environment.
 
 The adapter refuses redirects and limits streamed response bodies to 65,536
-bytes by default. Set `ANTHROPIC_MAX_RESPONSE_BYTES` to an integer from 1,024
+bytes by default. Set `OPENROUTER_MAX_RESPONSE_BYTES` to an integer from 1,024
 to 1,048,576 to change this limit. Oversized bodies are cancelled before JSON
 parsing. The timeout aborts network reads; synchronous JSON parsing cannot be
 preempted, so the byte limit also bounds parsing work.
