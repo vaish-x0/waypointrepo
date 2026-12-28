@@ -3,22 +3,21 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { monthlyNeeded, planGoals } from "../../../finance_engine/engine.ts";
+import { aarav } from "../../../datasets/aarav.ts";
 import { asha } from "../../../datasets/asha.ts";
 import GoalTimeline from "../../components/GoalTimeline.tsx";
 import { formatINR, STATUS_LABELS } from "../../lib/format.ts";
 
-// Inline PMx 2027 benchmark persona (Aarav, 23, Indore) so Member D's datasets/ stays untouched.
+// PMx 2027 benchmark persona (Aarav, 23, Indore) sourced from datasets/aarav.ts.
 const AARAV_DEMO = {
-  id: "aarav",
+  id: aarav.id,
   name: "Aarav (PMx 2027 Sample)",
-  city: "Indore",
-  age: 23,
-  income: 35_000_00,
-  surplus: 3_000_00, // Explicitly available monthly addition for the bike goal
+  city: aarav.city,
+  age: aarav.age,
+  income: aarav.monthlyIncome,
+  surplus: aarav.surplus,
   note: "Separate emergency fund kept intact. Target ₹1,20,000 today → ₹1,32,300 in 24 months at 5%/yr inflation.",
-  goals: [
-    { id: "bike", name: "Bike", target: 1_20_000_00, saved: 40_000_00, months: 24, priority: 1 },
-  ],
+  goals: aarav.goals,
 };
 
 const ASHA_DEMO = {
@@ -71,9 +70,14 @@ export default function DemoPage() {
             <code>finance_engine</code>.
           </p>
         </div>
-        <Link href="/auth?mode=signup" className="btn btn-primary">
-          Create your own plan →
-        </Link>
+        <div className="row">
+          <Link href="/simulator" className="btn btn-secondary">
+            Open What-If Simulator →
+          </Link>
+          <Link href="/auth?mode=signup" className="btn btn-primary">
+            Create your own plan →
+          </Link>
+        </div>
       </div>
 
       {/* Controls */}

@@ -111,4 +111,16 @@ export const SCENARIO_PRESETS: ScenarioPreset[] = [
     delayMonths: 4,
     whyItMatters: "Delaying slightly can turn a 'not feasible' goal into a calm, comfortable plan.",
   },
+  {
+    id: "job_loss_2m",
+    label: "Job Loss (2-month pause)",
+    category: "income",
+    summary: "Models pausing contributions for 2 months during a 24-month plan without raiding your emergency fund.",
+    annualReturn: 0.07,
+    annualInflation: 0.05,
+    targetPriceShockPct: 0,
+    monthlyTopUpDeltaPaise: -25000,
+    delayMonths: 2,
+    whyItMatters: "Extending the deadline by 2 months keeps the plan calm without taking risky bets to catch up.",
+  },
 ];
