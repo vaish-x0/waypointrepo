@@ -13,6 +13,10 @@ const NAV_ITEMS = [
   { href: "/inbox", label: "Inbox" },
   { href: "/onboarding", label: "Profile" },
   { href: "/demo", label: "Demo" },
+  { href: "/intelligence", label: "Intelligence" },
+  { href: "/markets", label: "Markets" },
+  { href: "/play", label: "Play" },
+  { href: "/planner", label: "Planner" },
 ];
 
 export default function NavBar() {
