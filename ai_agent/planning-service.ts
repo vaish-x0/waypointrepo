@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { Profile, Goal } from "../backend/contracts/index.ts";
 import { generateTwoPlans, monthlySurplus } from "../finance_engine/engine.ts";
 import { generateTwoPlansAsync } from "../finance_engine/planning-executor.ts";
-import { createAnthropicPlanningProvider } from "./planning-provider.ts";
+import { createOpenRouterPlanningProvider } from "./planning-provider.ts";
 import type { PlanningReasoner, ReasoningFact } from "./planning-provider.ts";
 
 const money = z.number().int().nonnegative().safe();
@@ -475,7 +475,7 @@ export function createAIPlanningService(options: AIPlanningServiceOptions) {
     throw new RangeError("A trusted planning identity boundary is required");
   }
   const identityBoundary = options.identityBoundary;
-  const provider = options.provider === undefined ? createAnthropicPlanningProvider() : options.provider;
+  const provider = options.provider === undefined ? createOpenRouterPlanningProvider() : options.provider;
   const timeoutMs = options.timeoutMs ?? 10_000;
   if (!Number.isSafeInteger(timeoutMs) || timeoutMs < 1 || timeoutMs > 2_147_483_647) {
     throw new RangeError("Provider timeout must be a positive supported timer duration");

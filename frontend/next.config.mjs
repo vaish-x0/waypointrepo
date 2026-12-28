@@ -1,4 +1,17 @@
 import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
+import { parseEnv } from "node:util";
+
+// Next runs with frontend/ as its project root. Load only the server-side
+// OpenRouter settings from the repository's local file when not already set.
+try {
+  const local = parseEnv(readFileSync(new URL("../.env.local", import.meta.url), "utf8"));
+  for (const name of ["OPENROUTER_API_KEY", "OPENROUTER_MODEL", "OPENROUTER_MAX_RESPONSE_BYTES"]) {
+    if (process.env[name] === undefined && local[name] !== undefined) process.env[name] = local[name];
+  }
+} catch (error) {
+  if (error?.code !== "ENOENT") throw error;
+}
 
 // Public Supabase client defaults (publishable key only — never put secrets here).
 // Overridden automatically by frontend/.env.local or deployment environment variables.

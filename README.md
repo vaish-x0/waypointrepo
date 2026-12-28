@@ -108,7 +108,7 @@ request when provenance is needed. Later approval requires a separately
 authorized persisted record and explicit consent, which are integration work.
 The service returns pending recommendations and performs no financial actions.
 
-Set `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL` in the server environment to
+Set `OPENROUTER_API_KEY` and `OPENROUTER_MODEL` in the server environment to
 enable optional model reasoning. Missing configuration or provider failure
 uses deterministic fallback. The model selects grounded facts and cannot
 calculate financial values. Review external data-sharing requirements before

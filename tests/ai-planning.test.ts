@@ -8,7 +8,7 @@ import {
   calculateTrustedPlanning as calculateForIdentity,
   calculateTrustedPlanningSync as calculateSyncForIdentity,
 } from "../ai_agent/planning-service.ts";
-import { createAnthropicPlanningProvider } from "../ai_agent/planning-provider.ts";
+import { createOpenRouterPlanningProvider } from "../ai_agent/planning-provider.ts";
 import type { PlanningReasoner, ReasoningContext } from "../ai_agent/planning-provider.ts";
 import { generateTwoPlans } from "../finance_engine/engine.ts";
 
@@ -171,23 +171,31 @@ test("real bounded worker supplies the same plans as the deterministic engine", 
   assert.deepEqual(result.plans, generateTwoPlans(goals, 10000, data.assumptions));
 });
 
-test("Anthropic adapter requires explicit environment configuration and validates response", async () => {
-  assert.equal(createAnthropicPlanningProvider({}), null);
-  assert.equal(createAnthropicPlanningProvider({ ANTHROPIC_API_KEY: "test" }), null);
+test("OpenRouter adapter requires explicit environment configuration and validates response", async () => {
+  assert.equal(createOpenRouterPlanningProvider({}), null);
+  assert.equal(createOpenRouterPlanningProvider({ OPENROUTER_API_KEY: "test" }), null);
   let request: RequestInit | undefined;
-  const fetcher: typeof fetch = async (_url, init) => {
+  let endpoint: string | URL | Request | undefined;
+  const fetcher: typeof fetch = async (url, init) => {
+    endpoint = url;
     request = init;
-    return new Response(JSON.stringify({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(valid()) }] }),
+    return new Response(JSON.stringify({ choices: [{ finish_reason: "stop", message: { content: JSON.stringify(valid()) } }] }),
       { status: 200, headers: { "content-type": "application/json" } });
   };
-  const provider = createAnthropicPlanningProvider({ ANTHROPIC_API_KEY: "test-key", ANTHROPIC_MODEL: "test-model" }, fetcher);
+  const provider = createOpenRouterPlanningProvider({ OPENROUTER_API_KEY: "test-key", OPENROUTER_MODEL: "test-model" }, fetcher);
   assert.ok(provider);
   const result = await service(provider).plan(input());
   assert.equal(result.source, "ai");
-  assert.equal((request?.headers as Record<string, string>)["x-api-key"], "test-key");
-  assert.equal(JSON.parse(String(request?.body)).model, "test-model");
-  const bad = createAnthropicPlanningProvider({ ANTHROPIC_API_KEY: "test-key", ANTHROPIC_MODEL: "test-model" },
-    async () => new Response(JSON.stringify({ stop_reason: "max_tokens", content: [] }), { status: 200 }));
+  assert.equal(endpoint, "https://openrouter.ai/api/v1/chat/completions");
+  assert.equal(request?.redirect, "error");
+  assert.equal((request?.headers as Record<string, string>)["authorization"], "Bearer test-key");
+  const body = JSON.parse(String(request?.body));
+  assert.equal(body.model, "test-model");
+  assert.equal(body.stream, false);
+  assert.deepEqual(body.messages.map((m: { role: string }) => m.role), ["system", "user"]);
+  assert.ok(!String(request?.body).includes("test-key"));
+  const bad = createOpenRouterPlanningProvider({ OPENROUTER_API_KEY: "test-key", OPENROUTER_MODEL: "test-model" },
+    async () => new Response(JSON.stringify({ choices: [{ finish_reason: "length", message: { content: "" } }] }), { status: 200 }));
   assert.ok(bad);
   assert.equal((await service(bad).plan(input())).fallbackReason, "invalid_response");
 });
@@ -220,7 +228,7 @@ test("cross-origin redirects never forward the API key", async () => {
       assert.equal(init?.redirect, "error");
       return fetch(redirect.url, init);
     };
-    const provider = createAnthropicPlanningProvider({ ANTHROPIC_API_KEY: "dummy-key", ANTHROPIC_MODEL: "test" }, fetcher)!;
+    const provider = createOpenRouterPlanningProvider({ OPENROUTER_API_KEY: "dummy-key", OPENROUTER_MODEL: "test" }, fetcher)!;
     const result = await service(provider).plan(input());
     assert.equal(result.fallbackReason, "provider_unavailable");
     assert.equal(destinationRequests, 0);
@@ -231,7 +239,7 @@ test("cross-origin redirects never forward the API key", async () => {
 
 test("oversized provider envelopes are cancelled before parsing, including 32 MB", async () => {
   const envelope = new TextEncoder().encode(JSON.stringify({
-    stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(valid()) }], padding: "x".repeat(32 * 1024 * 1024),
+    choices: [{ finish_reason: "stop", message: { content: JSON.stringify(valid()) } }], padding: "x".repeat(32 * 1024 * 1024),
   }));
   let offset = 0, cancelled = false;
   const stream = new ReadableStream<Uint8Array>({
@@ -243,8 +251,8 @@ test("oversized provider envelopes are cancelled before parsing, including 32 MB
     },
     cancel() { cancelled = true; },
   }, { highWaterMark: 0 });
-  const provider = createAnthropicPlanningProvider({
-    ANTHROPIC_API_KEY: "dummy", ANTHROPIC_MODEL: "test", ANTHROPIC_MAX_RESPONSE_BYTES: "16384",
+  const provider = createOpenRouterPlanningProvider({
+    OPENROUTER_API_KEY: "dummy", OPENROUTER_MODEL: "test", OPENROUTER_MAX_RESPONSE_BYTES: "16384",
   }, async () => new Response(stream))!;
   const result = await service(provider).plan(input());
   assert.equal(result.fallbackReason, "invalid_response");
@@ -258,7 +266,7 @@ test("response reading is cancelled on timeout", async () => {
     pull() { return new Promise(() => {}); },
     cancel() { cancelled = true; },
   });
-  const provider = createAnthropicPlanningProvider({ ANTHROPIC_API_KEY: "dummy", ANTHROPIC_MODEL: "test" },
+  const provider = createOpenRouterPlanningProvider({ OPENROUTER_API_KEY: "dummy", OPENROUTER_MODEL: "test" },
     async () => new Response(stream))!;
   const result = await service(provider, 20).plan(input());
   assert.equal(result.fallbackReason, "provider_timeout");
@@ -267,13 +275,13 @@ test("response reading is cancelled on timeout", async () => {
 
 test("response byte limits validate configuration and reject oversized declared bodies", async () => {
   for (const limit of ["0", "1.5", "NaN", "1048577"]) {
-    assert.throws(() => createAnthropicPlanningProvider({
-      ANTHROPIC_API_KEY: "dummy", ANTHROPIC_MODEL: "test", ANTHROPIC_MAX_RESPONSE_BYTES: limit,
+    assert.throws(() => createOpenRouterPlanningProvider({
+      OPENROUTER_API_KEY: "dummy", OPENROUTER_MODEL: "test", OPENROUTER_MAX_RESPONSE_BYTES: limit,
     }), RangeError);
   }
   let cancelled = false;
   const body = new ReadableStream<Uint8Array>({ cancel() { cancelled = true; } });
-  const provider = createAnthropicPlanningProvider({ ANTHROPIC_API_KEY: "dummy", ANTHROPIC_MODEL: "test" },
+  const provider = createOpenRouterPlanningProvider({ OPENROUTER_API_KEY: "dummy", OPENROUTER_MODEL: "test" },
     async () => new Response(body, { headers: { "content-length": "99999999" } }))!;
   assert.equal((await service(provider).plan(input())).fallbackReason, "invalid_response");
   assert.equal(cancelled, true);
