@@ -182,10 +182,41 @@ export default function PlayPage() {
           </div>
 
           <div className="row">
-            <span className="badge badge-comfortable">🔥 {progress.streakDays}-day streak</span>
-            <span className="badge badge-primary">🎭 {character.name}</span>
+            <span className="badge badge-comfortable">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M8 2.2C10.5 4.8 12 7.1 12 9.4A4 4 0 1 1 4 9.4C4 7.7 4.9 6 6.1 4.6L7.1 6.4L8 2.2Z"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {progress.streakDays}-day streak
+            </span>
             <span className="badge badge-primary">
-              🏅 {progress.unlockedBadges.length}/{BADGE_DEFINITIONS.length} Badges
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="5.5" r="2.7" stroke="currentColor" strokeWidth="1.5" />
+                <path
+                  d="M3.2 13.5C3.8 11.1 5.7 9.8 8 9.8C10.3 9.8 12.2 11.1 12.8 13.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                />
+              </svg>
+              {character.name}
+            </span>
+            <span className="badge badge-primary">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="6.2" r="3.6" stroke="currentColor" strokeWidth="1.5" />
+                <path
+                  d="M6.2 9.5L5.2 14L8 12.4L10.8 14L9.8 9.5"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+              {progress.unlockedBadges.length}/{BADGE_DEFINITIONS.length} Badges
             </span>
             <button
               type="button"

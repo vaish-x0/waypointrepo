@@ -192,7 +192,7 @@ export default function DashboardPage() {
       <section className="grid-4" style={{ marginBottom: "1.25rem" }}>
         <div className="card">
           <div className="stat-label">Monthly Surplus</div>
-          <div className="stat-value" style={{ color: surplusPaise >= 0 ? "var(--accent)" : "var(--danger)" }}>
+          <div className="stat-value" style={{ color: surplusPaise >= 0 ? "var(--success)" : "var(--danger)" }}>
             {formatINR(surplusPaise)}
           </div>
           <div className="stat-sub">Available for goals / month</div>

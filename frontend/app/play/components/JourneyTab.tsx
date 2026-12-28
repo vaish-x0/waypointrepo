@@ -43,7 +43,7 @@ export default function JourneyTab({ progress, onCompleteMission }: JourneyTabPr
             <circle cx="22" cy="22" r="20" stroke="var(--primary)" strokeWidth="2.5" fill="var(--primary-bg)" />
             <path
               d="M14 27L20 19L25 23L31 15"
-              stroke="var(--accent)"
+              stroke="var(--success)"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -159,7 +159,22 @@ export default function JourneyTab({ progress, onCompleteMission }: JourneyTabPr
                   className={`${styles.badgeCard} ${unlocked ? "" : styles.badgeLocked}`}
                 >
                   <div className="row-between">
-                    <span style={{ fontSize: "1.2rem" }}>{badge.icon}</span>
+                    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                      <circle
+                        cx="10"
+                        cy="8"
+                        r="4.5"
+                        stroke={unlocked ? "var(--success)" : "var(--ink-muted)"}
+                        strokeWidth="1.5"
+                      />
+                      <path
+                        d="M7.5 12L6.5 17.5L10 15.5L13.5 17.5L12.5 12"
+                        stroke={unlocked ? "var(--success)" : "var(--ink-muted)"}
+                        strokeWidth="1.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
                     <span className={`badge ${unlocked ? "badge-comfortable" : "badge-tight"}`}>
                       {unlocked ? "Earned" : "Locked"}
                     </span>

@@ -14,7 +14,7 @@ export default function GoalTimeline({ name, months, saved, target, color = "var
 
   return (
     <div
-      className="line"
+      className="line tabular"
       role="img"
       aria-label={`${Math.round(progress * 100)}% funded across ${months} months toward ${name}`}
       style={{ "--c": color } as React.CSSProperties}

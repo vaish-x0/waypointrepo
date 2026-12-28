@@ -130,19 +130,19 @@ export default function DemoPage() {
       <section className="grid-3" style={{ marginBottom: "1.25rem" }}>
         <div className="card">
           <div className="stat-label">Monthly Surplus Available</div>
-          <div className="stat-value" style={{ color: "var(--accent)" }}>
+          <div className="stat-value tabular" style={{ color: "var(--success)" }}>
             {formatINR(persona.surplus)}
           </div>
           <div className="stat-sub">{persona.name}</div>
         </div>
         <div className="card">
           <div className="stat-label">Total Required / Month</div>
-          <div className="stat-value">{formatINR(totalNeeded)}</div>
+          <div className="stat-value tabular">{formatINR(totalNeeded)}</div>
           <div className="stat-sub">Computed via exact paise engine</div>
         </div>
         <div className="card">
           <div className="stat-label">Monthly Gap / Headroom</div>
-          <div className="stat-value" style={{ color: gap >= 0 ? "var(--primary)" : "var(--danger)" }}>
+          <div className="stat-value tabular" style={{ color: gap >= 0 ? "var(--primary)" : "var(--danger)" }}>
             {formatINR(gap)}
           </div>
           <div className="stat-sub">
